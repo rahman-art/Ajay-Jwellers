@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 
 const FadeInStaggerContext = createContext(false)
 
-const viewport = { once: true, margin: '0px 0px -200px' }
+const viewport = { once: true, margin: '0px 0px -40px' }
 
 export function FadeIn(
     props: React.ComponentPropsWithoutRef<typeof motion.div>,
@@ -23,7 +23,7 @@ export function FadeIn(
             {...(isInStaggerGroup
                 ? {}
                 : {
-                    initial: 'hidden',
+                    initial: shouldReduceMotion ? 'visible' : 'hidden',
                     whileInView: 'visible',
                     viewport,
                 })}

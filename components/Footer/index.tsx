@@ -1,217 +1,41 @@
-import React from 'react';
 import Link from 'next/link';
-import { AiFillMail, AiOutlinePhone } from 'react-icons/ai';
-import { IoLocation } from 'react-icons/io5';
-
-import SocialList from '../SocialList';
-import Newsletter from './Newsletter';
-
-const Footer = ({}: {}): JSX.Element => {
-  const email = process.env.EMAIL;
-  const phoneNumberStyled = process.env.PHONE_NUMBER_1?.replaceAll('-', ' ');
-
+import Image from 'next/image';
+import { FiMapPin, FiClock, FiMail } from 'react-icons/fi';
+export default function Footer() {
   return (
-    <footer className="footer">
-      <div className="footer-top section">
-        <div className="container">
-          <div className="footer-brand">
-            <Link
-              href="/"
-              className="logo"
-            >
-              <h1 style={{ color: 'black' }}>
-                Be
-                <span style={{ color: 'var(--primary)', display: 'inline' }}>J</span>
-                eweled
-              </h1>
-            </Link>
-
-            <SocialList />
-          </div>
-
-          <div className="footer-link-box">
-            <ul className="footer-list">
-              <li>
-                <p className="footer-list-title">Contact Us</p>
-              </li>
-
-              <li>
-                <address className="footer-link">
-                  <IoLocation className="icon" />
-
-                  <span className="footer-link-text">
-                    BestTogs, 2nd Floor, Jasmine Mall, Bahria Town, Lahore, Pakistan
-                  </span>
-                </address>
-              </li>
-
-              <li>
-                <Link
-                  href={`tel:${phoneNumberStyled?.replaceAll(' ', '')}`}
-                  className="footer-link"
-                >
-                  <AiOutlinePhone className="icon" />
-
-                  <span className="footer-link-text">{phoneNumberStyled}</span>
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  href={`mailto:${email}`}
-                  className="footer-link"
-                >
-                  <AiFillMail className="icon" />
-
-                  <span className="footer-link-text">{email}</span>
-                </Link>
-              </li>
-            </ul>
-            <ul className="footer-list">
-              <li>
-                <p className="footer-list-title">My Account</p>
-              </li>
-
-              <li>
-                <Link
-                  href="#"
-                  className="footer-link"
-                >
-                  {/* <ion-icon name="chevron-forward-outline"></ion-icon> */}
-
-                  <span className="footer-link-text">My Account</span>
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  href="#"
-                  className="footer-link"
-                >
-                  {/* <ion-icon name="chevron-forward-outline"></ion-icon> */}
-
-                  <span className="footer-link-text">View Cart</span>
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  href="#"
-                  className="footer-link"
-                >
-                  {/* <ion-icon name="chevron-forward-outline"></ion-icon> */}
-
-                  <span className="footer-link-text">Wishlist</span>
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  href="#"
-                  className="footer-link"
-                >
-                  {/* <ion-icon name="chevron-forward-outline"></ion-icon> */}
-
-                  <span className="footer-link-text">Compare</span>
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  href="#"
-                  className="footer-link"
-                >
-                  {/* <ion-icon name="chevron-forward-outline"></ion-icon> */}
-
-                  <span className="footer-link-text">New Products</span>
-                </Link>
-              </li>
-            </ul>
-            <div className="footer-list">
-              <p className="footer-list-title">Opening Time</p>
-
-              <table className="footer-table">
-                <tbody>
-                  <tr className="table-row">
-                    <th
-                      className="table-head"
-                      scope="row"
-                    >
-                      Mon - Tue:
-                    </th>
-
-                    <td className="table-data">8AM - 10PM</td>
-                  </tr>
-
-                  <tr className="table-row">
-                    <th
-                      className="table-head"
-                      scope="row"
-                    >
-                      Wed:
-                    </th>
-
-                    <td className="table-data">8AM - 7PM</td>
-                  </tr>
-
-                  <tr className="table-row">
-                    <th
-                      className="table-head"
-                      scope="row"
-                    >
-                      Fri:
-                    </th>
-
-                    <td className="table-data">7AM - 12PM</td>
-                  </tr>
-
-                  <tr className="table-row">
-                    <th
-                      className="table-head"
-                      scope="row"
-                    >
-                      Sat:
-                    </th>
-
-                    <td className="table-data">9AM - 8PM</td>
-                  </tr>
-
-                  <tr className="table-row">
-                    <th
-                      className="table-head"
-                      scope="row"
-                    >
-                      Sun:
-                    </th>
-
-                    <td className="table-data">10AM - 8PM</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div className="footer-list">
-              <Newsletter />
-            </div>
-          </div>
+    <footer className="atelier-footer">
+      <div className="foot-top">
+        <div className="foot-brand">
+          <Link className="wordmark" href="/"><Image src="/images/ajay-emblem.png" alt="Ajay Jewellers" width={58} height={86} /></Link>
+          <p>Little luxuries. Lasting feelings.<br />A little sparkle for every chapter.</p>
+          <div className="payment-logos"><span>UPI</span><span>VISA</span><span>Wallet</span><span>COD</span></div>
+          <small>Payment methods shown for demo checkout.</small>
+        </div>
+        <div>
+          <h3>The collection</h3>
+          <Link href="/shop">All jewellery</Link>
+          <Link href="/shop/all/necklaces">Necklaces</Link>
+          <Link href="/shop/all/earrings">Earrings</Link>
+          <Link href="/shop/all/rings">Rings</Link>
+          <Link href="/shop/all/bracelets">Bracelets</Link>
+        </div>
+        <div>
+          <h3>The boutique</h3>
+          <Link href="/wishlist">Saved favourites</Link>
+          <Link href="/bag">Your shopping bag</Link>
+          <Link href="/orders">Demo orders</Link>
+          <Link href="/about">Our story</Link>
+          <Link href="/contact">Help &amp; care</Link>
+        </div>
+        <div className="foot-contact">
+          <h3>Visit us</h3>
+          <p><FiMapPin /> Ajay Jewellers, main bazaar road<br />Mon – Sat · 11 am – 8 pm</p>
+          <p><FiMail /> hello@ajayjewellers.shop</p>
+          <Link className="foot-visit-btn" href="/contact"><FiClock /> Plan your visit</Link>
         </div>
       </div>
-
-      <div className="footer-bottom">
-        <div className="container">
-          <p className="copyright">
-            &copy; {new Date().getFullYear()}{' '}
-            <Link
-              href="/"
-              className="copyright-link"
-            >
-              BeJeweled
-            </Link>
-            . All Rights Reserved
-          </p>
-        </div>
-      </div>
+      <div className="footer-signoff"><span className="signoff-star" aria-hidden="true">✦</span>Wear what makes you feel like <em>you.</em></div>
+      <div className="footer-base"><span>© 2026 Ajay Jewellers. A demonstration boutique.</span><span>Thoughtfully styled. Beautifully you.</span></div>
     </footer>
   );
-};
-
-export default Footer;
+}

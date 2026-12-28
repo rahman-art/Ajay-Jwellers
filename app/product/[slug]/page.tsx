@@ -1,82 +1,14 @@
-import { NextPage } from 'next';
-import Image from 'next/image';
-
-import NotFound from '@/components/NotFound';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { getProducts } from '@/lib/helpers';
-import Slider from './components/slider';
-import Buttons from './components/buttons';
 import { Product } from '@/lib/types';
-import Preloader from '@/components/Preloader';
-
-// export const dynamicParams = false;
-export const revalidate = 3600 * 2;
-
-type Props = { params: { slug: string } };
-
-export async function generateStaticParams() {
-  const products = (await getProducts()) as Product[];
-
-  return products.map(({ slug }) => {
-    return { slug };
-  });
-}
-
-const ProductDetails: NextPage<Props> = async ({ params }) => {
-  const { slug } = params;
-
-  const product = (await getProducts({ slug })) as Product;
-
-  if (!product) return <NotFound />;
-
-  const { images, category, name, description, salePrice, price, createdAt, bestseller, featured } = product;
-
-  const renderCardBadge = () => {
-    const newlyCreated = new Date(createdAt).getTime() < new Date().getTime() + 86400 * 10;
-
-    if (!newlyCreated && !featured && !bestseller && !salePrice) return null;
-
-    let badgeText;
-
-    salePrice && (badgeText = 'On Sale!');
-    newlyCreated && (badgeText = 'New');
-    featured && (badgeText = 'Featured');
-    bestseller && (badgeText = 'Bestseller');
-
-    return <div className="badge">{badgeText}</div>;
-  };
-
-  return (
-    <main className="product-details">
-      <Preloader />
-
-      <div className="container">
-        <section className="images">
-          <Slider images={images} />
-        </section>
-
-        <section className="content">
-          <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <p className="head">{category === 'unisex' ? 'Men / Women' : category.toUpperCase()} </p>
-            {renderCardBadge()}
-          </div>
-          <h1 className="name">{name}</h1>
-          <p className="description">{description}</p>
-          <div className="price-area">
-            <div>
-              <h3 className="current-price">Rs. {salePrice ? salePrice : price}.00</h3>
-              {salePrice ? <p className="discount">{Math.round(((price - salePrice) / price) * 100)}% Off</p> : ''}
-            </div>
-            {salePrice ? <s className="old-price">Rs. {price}.00</s> : ''}
-          </div>
-
-          <Buttons
-            slug={slug}
-            name={name}
-          />
-        </section>
-      </div>
-    </main>
-  );
-};
-
-export default ProductDetails;
+import Slider from './components/slider';
+import ProductPurchase from '@/components/ProductPurchase';
+import ProductList from '@/components/ProductList';
+export async function generateStaticParams() { return (await getProducts() as Product[]).map(p => ({ slug: p.slug })); }
+export default async function ProductDetails({ params }: {
+    params: {
+        slug: string;
+    };
+}) { const p = await getProducts({ slug: params.slug }) as Product | undefined; if (!p)
+    notFound(); const related = (await getProducts() as Product[]).filter(x => x.id !== p.id && x.subCategory === p.subCategory).slice(0, 4); return <main className="atelier-section"><div className="breadcrumbs"><Link href="/shop">All jewellery</Link> / {p.name}</div><div className="detail-grid"><div className="detail-gallery"><Slider images={p.images}/></div><div className="detail-copy"><p className="eyebrow">{p.subCategory} / AJAY JEWELLERS EDIT</p><h1>{p.name}</h1><div className="detail-price">Rs. {(p.salePrice || p.price).toLocaleString('en-IN')}{!!p.salePrice && <del>Rs. {p.price.toLocaleString('en-IN')}</del>}</div><p>{p.description}</p><ProductPurchase product={p}/><details open><summary>The details</summary><p>A piece for {p.category === 'unisex' ? 'everyone' : p.category}. Part of our static demonstration catalog. Product imagery, prices and descriptions are illustrative.</p></details><details><summary>Care for your jewellery</summary><p>Store separately in a dry pouch. Avoid perfumes, water and harsh chemicals. Gently wipe with a soft cloth after wearing.</p></details><details><summary>Ordering & delivery</summary><p>Explore our three-step demo checkout with UPI, card, wallet and cash-on-delivery options. No payment is taken. Standard demo delivery is free on product subtotals of Rs. 3,500 or more.</p></details></div></div>{!!related.length && <section className="related"><div className="section-heading"><h2>A beautiful <em>pairing.</em></h2></div><ProductList products={related}/></section>}</main>; }

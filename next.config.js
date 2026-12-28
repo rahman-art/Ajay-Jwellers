@@ -1,8 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  images: {
-    domains: ['res.cloudinary.com', 'a.storyblok.com'],
-  },
+  output: 'export',
+  trailingSlash: true,
+  images: { unoptimized: true },
 };
-
 module.exports = nextConfig;

@@ -1,42 +1,5 @@
-import { NextPage } from 'next';
-
-import ProductList from '@/components/ProductList';
-import FilterList from '@/components/FilterList';
-import Preloader from '@/components/Preloader';
-import Pagination from './Pagination';
-import { getProducts, getCategories, getSubCategories } from '@/lib/helpers';
+import Catalog from '@/components/Catalog';
+import { getProducts } from '@/lib/helpers';
 import { Product } from '@/lib/types';
-
-export const revalidate = 3600 * 2;
-
-const Shop: NextPage = async (props: {}) => {
-  const subCategories = await getSubCategories('all');
-
-  let products = (await getProducts()) as Product[];
-  const productsPerPage = Number(process.env.PRODUCTS_PER_PAGE) || 25;
-
-  const totalPages = Math.ceil(products.length / productsPerPage);
-
-  products = products.slice(0, productsPerPage);
-
-  return (
-    <main className="shop">
-      <Preloader />
-
-      <div className="container">
-        <h1>Your Own Jewellery Store</h1>
-
-        <FilterList categories={getCategories('all')} subCategories={subCategories} />
-
-        <ProductList products={products} />
-
-        <Pagination
-          totalPages={totalPages}
-          currPage={1}
-        />
-      </div>
-    </main>
-  );
-};
-
-export default Shop;
+export const metadata = { title: 'All jewellery' };
+export default async function Shop() { return <main className="atelier-section shop-page"><div className="page-heading"><p className="eyebrow">AJAY JEWELLERS COLLECTION</p><h1>Something beautifully <em>you.</em></h1><p>From subtle accents to statement pieces. Find your next forever favourite.</p></div><Catalog products={await getProducts() as Product[]}/></main>; }

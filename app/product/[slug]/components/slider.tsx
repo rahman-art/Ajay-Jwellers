@@ -1,68 +1,13 @@
 'use client';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Thumbs } from 'swiper';
-
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/thumbs';
-
-const Slider = ({
-  images,
-}: {
-  images: {
-    url: string;
-    alt?: string;
-  }[];
-}): JSX.Element => {
-  const [thumbsSwiper, setThumbsSwiper] = useState(null);
-  return (
-    <div className="slider">
-      <Swiper
-        spaceBetween={10}
-        navigation={true}
-        modules={[Navigation, Thumbs]}
-        grabCursor={true}
-        loop
-        thumbs={{ swiper: thumbsSwiper }}
-      >
-        {images.map(({ url, alt }) => (
-          <SwiperSlide
-            key={url}
-            className="slider-main"
-          >
-            <img
-              // fill={true}
-              src={url}
-              alt={alt || 'product-image'}
-            />
-          </SwiperSlide>
-        ))}
-      </Swiper>
-
-      <Swiper
-        modules={[Thumbs, Navigation]}
-        watchSlidesProgress
-        // @ts-ignore
-        onSwiper={setThumbsSwiper}
-        slidesPerView={4}
-      >
-        {images.map(({ url, alt }) => (
-          <SwiperSlide
-            key={url}
-            className="slider-thumb"
-          >
-            <img
-              // fill={true}
-              src={url}
-              alt={alt || 'product-image'}
-            />
-          </SwiperSlide>
-        ))}
-      </Swiper>
-    </div>
-  );
-};
-
-export default Slider;
+export default function Slider({ images }: {
+    images: {
+        url: string;
+        alt?: string;
+    }[];
+}) {
+    const [active, setActive] = useState(0);
+    const current = images[active] || { url: '/images/collection-1.jpg', alt: 'Jewellery' };
+    return <div className="product-gallery"><div className="gallery-main"><Image key={current.url} src={current.url} alt={current.alt || 'Jewellery detail'} fill priority sizes="(max-width: 700px) 90vw, 45vw"/></div>{images.length > 1 && <div className="gallery-thumbs">{images.map((img, index) => <button key={img.url} aria-label={`View product image ${index + 1}`} aria-pressed={active === index} onClick={() => setActive(index)}><Image src={img.url} alt={img.alt || ''} width={70} height={80}/></button>)}</div>}</div>;
+}

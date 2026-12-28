@@ -1,203 +1,72 @@
 'use client';
-
-import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { BsArrowUpCircleFill, BsSearch } from 'react-icons/bs';
-import { AiFillCloseCircle } from 'react-icons/ai';
-import { HiMenuAlt1 } from 'react-icons/hi';
+import { useState, useEffect } from 'react';
+import { FiSearch, FiHeart, FiShoppingBag, FiMenu, FiX, FiHome, FiGrid } from 'react-icons/fi';
+import { useStore } from './StoreProvider';
 
-const navbarLinks = [
-  {
-    path: '/',
-    page: 'Home',
-  },
-  {
-    path: '/contact',
-    page: 'Contact',
-  },
-  {
-    path: '/about',
-    page: 'About',
-  },
-  {
-    path: '/shop',
-    page: 'Shop',
-  },
-  {
-    path: '/blog',
-    page: 'Blog',
-  },
-];
+export default function Header() {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [pop, setPop] = useState(false);
+  const { items } = useStore();
+  const count = items.reduce((n, i) => n + i.quantity, 0);
 
-const NavbarItem = ({ path, page, active }: { path: string; page: string; active?: boolean }): JSX.Element => {
-  return (
-    <li className="navbar-item">
-      <Link
-        href={path}
-        className={`navbar-link ${active ? 'active' : ''}`}
-      >
-        {page}
-      </Link>
-    </li>
-  );
-};
+  useEffect(() => setOpen(false), [path]);
 
-const Header = ({ }: {}): JSX.Element => {
-  const pathname = usePathname();
-
-  const [headerActive, setHeaderActive] = useState(false);
-  const [TopBtnActive, setTopBtnActive] = useState(false);
-  const [mobileNavActive, setMobileNavActive] = useState(false);
-
+  // hide on scroll down, show on scroll up
   useEffect(() => {
-    const func = () => {
-      if (window.scrollY > 100) {
-        setHeaderActive(true);
-        setTopBtnActive(true);
-      } else {
-        setHeaderActive(false);
-        setTopBtnActive(false);
-      }
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y > lastY && y > 160) setHidden(true);
+      else setHidden(false);
+      lastY = y;
     };
-
-    window.addEventListener('scroll', func), { passive: true };
-
-    return () => window.removeEventListener('scroll', func);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
-    setMobileNavActive(false);
-  }, [pathname]);
+    if (!count) return;
+    setPop(true);
+    const t = setTimeout(() => setPop(false), 550);
+    return () => clearTimeout(t);
+  }, [count]);
 
-  const toggleNav = () => setMobileNavActive(!mobileNavActive);
+  const links: [string, string][] = [
+    ['/', 'Home'],
+    ['/shop', 'All jewellery'],
+    ['/shop/women/necklaces', 'Necklaces'],
+    ['/shop/women/earrings', 'Earrings'],
+    ['/about', 'Our story'],
+  ];
 
   return (
-    <header className={`header ${headerActive ? 'active' : ''}`}>
-      <div className="container">
-        <div
-          className={`overlay ${mobileNavActive ? 'active' : ''}`}
-          onClick={toggleNav}
-        ></div>
-
-        <a
-          href="/"
-          className="logo"
-        >
-          <h1 style={{ color: 'black' }}>
-            Be
-            <span style={{ color: 'var(--primary)', display: 'inline' }}>J</span>
-            eweled
-          </h1>
-        </a>
-
-        <button
-          className="nav-open-btn"
-          onClick={toggleNav}
-          aria-label="Open Menu"
-        >
-          <HiMenuAlt1 />
-        </button>
-
-        <nav className={`navbar ${mobileNavActive ? 'active' : ''}`}>
-          <button
-            className="nav-close-btn"
-            onClick={toggleNav}
-            aria-label="Close Menu"
-          >
-            <AiFillCloseCircle />
-          </button>
-
-          <Link
-            href="/"
-            className="logo"
-          >
-            <h1 style={{ color: 'black' }}>
-              Be
-              <span style={{ color: 'var(--primary)', display: 'inline' }}>J</span>
-              eweled
-            </h1>
-          </Link>
-
-          <ul className="navbar-list">
-            {navbarLinks.map(({ path, page }) => {
-              return (
-                <NavbarItem
-                  key={path}
-                  path={path}
-                  page={page}
-                  active={
-                    pathname === path ||
-                    (path !== '/' && pathname?.startsWith(path)) ||
-                    (path === '/shop' && pathname?.startsWith('/product'))
-                  }
-                />
-              );
-            })}
-          </ul>
-
-          <ul className="nav-action-list">
-            <li>
-              <Link
-                href={'/shop'}
-                className="nav-action-btn"
-                style={{ fontSize: '2rem' }}
-              >
-                <BsSearch />
-
-                <span className="nav-action-text">Search</span>
-              </Link>
-            </li>
-
-            {/* <li>
-              <button className="nav-action-btn">
-                <ion-icon name="heart-outline" aria-hidden="true"></ion-icon>
-
-                <span className="nav-action-text">Wishlist</span>
-
-                <data
-                  className="nav-action-badge"
-                  value="5"
-                  aria-hidden="true"
-                >
-                  5
-                </data>
-              </button>
-            </li> */}
-
-            {/* <li>
-              <button className="nav-action-btn">
-                <ion-icon name="bag-outline" aria-hidden="true"></ion-icon>
-
-                <data
-                  className="nav-action-text"
-                  value="318.00"
-                >
-                  Basket: <strong>$318.00</strong>
-                </data>
-
-                <data
-                  className="nav-action-badge"
-                  value="4"
-                  aria-hidden="true"
-                >
-                  4
-                </data>
-              </button>
-            </li> */}
-          </ul>
+    <header className={`atelier-header${hidden ? ' is-hidden' : ''}`}>
+      <div className="announcement">Ajay Jewellers — a little sparkle, a lasting impression. <span>Discover your everyday favourites →</span></div>
+      <div className="atelier-nav">
+        <Link className="wordmark" href="/"><Image className="wordmark-logo" src="/images/ajay-emblem.png" alt="Ajay Jewellers" width={44} height={65} priority /></Link>
+        <nav aria-label="Main navigation" className={open ? 'nav-links is-open' : 'nav-links'}>
+          {links.map(([url, label]) => (
+            <Link className={path === url ? 'selected' : ''} href={url} key={url}>{label}</Link>
+          ))}
         </nav>
+        <div className="nav-tools">
+          <Link className="tool" href="/shop" aria-label="Search jewellery"><FiSearch /></Link>
+          <Link className="tool" href="/wishlist" aria-label="Wishlist"><FiHeart /></Link>
+          <Link className="tool has-badge" href="/bag" aria-label={`Shopping bag, ${count} items`}><FiShoppingBag /><small className={pop ? 'pop' : ''}>{count}</small></Link>
+          <button className="tool mobile-toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <FiX /> : <FiMenu />}</button>
+        </div>
       </div>
-
-      <a
-        href="#top"
-        className={`go-top-btn ${TopBtnActive ? 'active' : ''}`}
-        data-go-top
-      >
-        <BsArrowUpCircleFill className="icon" />
-      </a>
+      <nav className="mobile-dock" aria-label="Quick navigation">
+        <Link href="/" className={path === '/' ? 'active' : ''}><FiHome /><span>Home</span></Link>
+        <Link href="/shop" className={path.startsWith('/shop') ? 'active' : ''}><FiGrid /><span>Shop</span></Link>
+        <Link href="/wishlist" className={path.startsWith('/wishlist') ? 'active' : ''}><FiHeart /><span>Saved</span></Link>
+        <Link href="/bag" className={path.startsWith('/bag') ? 'active' : ''}><FiShoppingBag /><span>Bag{count ? ` (${count})` : ''}</span></Link>
+      </nav>
     </header>
   );
-};
-
-export default Header;
+}

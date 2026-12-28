@@ -11,12 +11,11 @@ import NotFound from '@/components/NotFound';
 
 // export const dynamicParams = false;
 
-export const revalidate = 3600 * 2;
 
 const getTotalNumOfPages = async (): Promise<number> => {
   const products = (await getProducts()) as Product[];
 
-  const productsPerPage = Number(process.env.PRODUCTS_PER_PAGE) || 25;
+  const productsPerPage = 12;
   const totalPages = Math.ceil(products.length / productsPerPage);
 
   return totalPages;

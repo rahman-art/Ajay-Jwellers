@@ -2,7 +2,7 @@ import { getProducts } from '@/lib/helpers';
 import { Product } from '@/lib/types';
 
 export default async function sitemap() {
-  const baseUrl = 'https://www.bejeweledbybt.com';
+  const baseUrl = 'https://ajayjewellers.example';
   const categories = ['women', 'men', 'kids'];
 
   const categoryUrls = categories.map(category => ({

@@ -15,7 +15,7 @@ export const getProducts = async (options?: {
 
   if (!options) return products;
 
-  const productsPerPage = Number(process.env.PRODUCTS_PER_PAGE) || 25;
+  const productsPerPage = 12;
 
   if (options.slug) {
     return products.find(({ slug }) => slug === options.slug);
@@ -88,7 +88,7 @@ export const getCategories = (active: string): Category[] => {
 export const getSubCategories = async (category: string, active?: string) => {
   const products = (await getProducts({ category })) as Product[];
 
-  const subCategories = products.map(({ subCategory }) => ({
+  const subCategories = products.filter((product, index, all) => all.findIndex(item => item.subCategory === product.subCategory) === index).map(({ subCategory }) => ({
     title: subCategory,
     active: active === subCategory,
     href: `/shop/${category}/${subCategory}`,

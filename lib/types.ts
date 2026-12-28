@@ -12,7 +12,7 @@ export interface Product {
   category: string;
   subCategory: string;
   images: {
-    url: 'string';
+    url: string;
     alt?: string;
   }[];
 }

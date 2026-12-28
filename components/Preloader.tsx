@@ -1,45 +1,23 @@
 'use client';
+import { useEffect, useState } from 'react';
+import Image from 'next/image';
 
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-
-const Preloader = ({ }: {}): JSX.Element => {
-  const [visible, setVisible] = useState(true);
+export default function Preloader() {
+  const [gone, setGone] = useState(false);
+  const [fading, setFading] = useState(false);
 
   useEffect(() => {
-    // document.documentElement.scrollTop = 0;
-    // window.scrollTo(0, 0);
-
-    // document.querySelector('html')?.classList.add('overflow-hidden');
-    setTimeout(() => {
-      document.querySelector('html')?.classList.remove('overflow-hidden');
-      setVisible(false);
-    }, 800);
+    const t1 = setTimeout(() => setFading(true), 1250);
+    const t2 = setTimeout(() => setGone(true), 1900);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
   }, []);
 
+  if (gone) return null;
+
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.div
-          key="preloader"
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0, y: -600 }}
-          className="preloader"
-          // style={{
-          //   display: visible ? 'flex' : 'none',
-          //   visibility: visible ? 'visible' : 'hidden',
-          // }}
-          style={{ display: 'flex' }}
-        >
-          <div className="lds-heart">
-            <div></div>
-          </div>
-
-          <h1 style={{ paddingTop: '1rem', color: '#111', fontSize: '3.5rem' }}>Loading...</h1>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div className={`ajay-preloader${fading ? ' is-fading' : ''}`} aria-hidden={fading}>
+      <div className="preloader-mark"><Image src="/images/ajay-logo.png" alt="Ajay Jewellers" width={190} height={232} priority /></div>
+      <div className="preloader-line"><i /></div>
+    </div>
   );
-};
-
-export default Preloader;
+}

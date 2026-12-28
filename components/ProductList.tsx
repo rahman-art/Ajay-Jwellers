@@ -3,9 +3,9 @@ import React from 'react';
 import ProductCard from './ProductCard';
 import { Product } from '@/lib/types';
 
-const ProductList = ({ products }: { products: Product[] }): JSX.Element => {
+const ProductList = ({ products, className }: { products: Product[]; className?: string }): JSX.Element => {
   return (
-    <ul className={'product-list'}>
+    <ul className={`product-list${className ? ` ${className}` : ''}`}>
       {products.map(prod => (
         <li
           className="product-item"
