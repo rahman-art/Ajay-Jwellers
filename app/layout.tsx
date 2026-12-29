@@ -13,7 +13,7 @@ export const metadata = {
   metadataBase: new URL('https://ajayjewellers.example'),
   title: { default: 'Ajay Jewellers | Your Jewellery Store', template: '%s | Ajay Jewellers' },
   description: 'Little luxuries. Lasting feelings. Explore a curated jewellery collection and a complete demo shopping experience.',
-  keywords: ['Ajay Jewellers', 'Jewellery', 'Pakistan Jewellery Store', 'Affordable Jewellery'],
+  keywords: ['Ajay Jewellers', 'Jewellery', 'Jewellery Store', 'Affordable Jewellery'],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
